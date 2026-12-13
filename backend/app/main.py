@@ -1,4 +1,4 @@
-import json,secrets
+﻿import json,secrets
 from datetime import datetime,timezone
 from fastapi import FastAPI,Header,HTTPException,Depends
 from pydantic import BaseModel,Field,ConfigDict
@@ -32,8 +32,6 @@ class Review(BaseModel):
  reviewer:str=Field(min_length=1,max_length=100)
  comment:str=Field(default="",max_length=500)
 app=FastAPI(title="AI Agent Security & Tool Misuse Detection",version="1.0.0",description="Policy-enforced AI agent tool gateway demo")
-@app.on_event("startup")
-def startup():Base.metadata.create_all(engine)
 def auth(x_api_key:str|None=Header(default=None)):
  if not x_api_key or not secrets.compare_digest(x_api_key,settings.api_key):raise HTTPException(401,"Invalid or missing API key")
 def record(db,call,d,s,r):
@@ -90,3 +88,4 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
