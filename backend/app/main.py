@@ -20,6 +20,8 @@ class Event(Base):
  risk_score:Mapped[int]=mapped_column(Integer)
  reasons:Mapped[str]=mapped_column(Text)
  arguments:Mapped[str]=mapped_column(Text)
+Base.metadata.create_all(bind=engine)
+
 class Call(BaseModel):
  model_config=ConfigDict(extra="forbid")
  tool_name:str=Field(min_length=1,max_length=80,pattern=r"^[\w.-]+$")
