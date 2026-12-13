@@ -1,0 +1,16 @@
+services:
+  api:
+    build: ./backend
+    ports: ["8000:8000"]
+    environment:
+      API_KEY: ${API_KEY:-change-this-before-sharing}
+      DATABASE_URL: sqlite:////data/sentinelagent.db
+      CORS_ORIGINS: http://localhost:5173
+    volumes: [sentinel_data:/data]
+  dashboard:
+    image: nginx:1.27-alpine
+    ports: ["5173:80"]
+    volumes: ["./frontend:/usr/share/nginx/html:ro"]
+    depends_on: [api]
+volumes:
+  sentinel_data:
